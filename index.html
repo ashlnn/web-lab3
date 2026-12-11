@@ -3,25 +3,32 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Каталог порід тварин. Навчальний проєкт Шевченко Олександри.">
-  <title>Мій каталог порід тварин, Шевченко Олександра</title>
+  <meta name="description" content="Каталог порід тварин: розмірна група, вага, тривалість життя, характер. Навчальний проєкт Шевченко Олександри.">
+  <title>Породи тварин – Каталог порід тварин</title>
+  <link rel="icon" href="favicon.ico" sizes="any">
 </head>
 <body>
 
   <header>
-    <h1>Каталог порід тварин</h1>
-    <p>Веду цей каталог я, Шевченко Олександра, студентка групи ІН-41/1 </p>
-    <nav>
-      <ul>
-        <li><a href="#about">Про мене</a></li>
-        <li><a href="#catalog">Каталог</a></li>
-        <li><a href="#favorites">Мої улюблені</a></li>
-        <li><a href="#contacts">Контакти</a></li>
-      </ul>
-    </nav>
-  </header>
+  <p>Каталог порід тварин</p>
+  <nav aria-label="Основна навігація">
+    <ul>
+      <li><a href="index.html" aria-current="page">Каталог</a></li>
+      <li><a href="about.html">Про проєкт</a></li>
+    </ul>
+  </nav>
+</header>
 
   <main>
+    <h1>Породи тварин</h1>
+  <nav aria-label="На цій сторінці">
+    <ul>
+      <li><a href="#about">Про мене</a></li>
+      <li><a href="#filters">Фільтри</a></li>
+      <li><a href="#catalog">Каталог</a></li>
+      <li><a href="#favorites">Мої улюблені</a></li>
+    </ul>
+  </nav>
 
     <article id="about">
       <h2>Про мене та проєкт</h2>
@@ -68,8 +75,8 @@
       <ul>
 
         <li>
-          <article data-size="small" data-hypoallergenic="true">
-            <h3>Золотистий ретривер</h3>
+          <article data-size="large" data-hypoallergenic="false">
+            <h3><a href="details.html?breed=golden-retriever">Золотистий ретривер</a></h3>
             <img 
               src="images/golden-retriever-300.jpg" 
               srcset="images/golden-retriever-300.jpg 300w, 
@@ -97,8 +104,8 @@
         </li>
 
         <li>
-          <article data-size="small" data-hypoallergenic="true">
-            <h3>Мейн-кун</h3>
+          <article data-size="large" data-hypoallergenic="false">
+            <h3><a href="details.html?breed=maine-coon">Мейн-кун</a></h3>
             <img 
               src="images/maine-coon-300.jpg" 
               srcset="images/maine-coon-300.jpg 300w, 
@@ -126,8 +133,8 @@
         </li>
 
         <li>
-          <article data-size="small" data-hypoallergenic="true">
-            <h3>Французький бульдог</h3>
+          <article data-size="small" data-hypoallergenic="false">
+            <h3><a href="details.html?breed=french-bulldog">Французький бульдог</a></h3>
             <img 
               src="images/french-bulldog-300.jpg" 
               srcset="images/french-bulldog-300.jpg 300w, 
@@ -155,8 +162,8 @@
         </li>
 
         <li>
-          <article data-size="small" data-hypoallergenic="true">
-            <h3>Шотландська висловуха</h3>
+          <article data-size="medium" data-hypoallergenic="false">
+            <h3><a href="details.html?breed=scottish-fold">Шотландська висловуха</a></h3>
             <img 
               src="images/scottish-fold-300.jpg" 
               srcset="images/scottish-fold-300.jpg 300w, 
@@ -184,8 +191,8 @@
         </li>
 
         <li>
-          <article data-size="small" data-hypoallergenic="true">
-            <h3>Німецька вівчарка</h3>
+          <article data-size="large" data-hypoallergenic="false">
+            <h3><a href="details.html?breed=german-shepherd">Німецька вівчарка</a></h3>
             <img 
               src="images/german-shepherd-300.jpg" 
               srcset="images/german-shepherd-300.jpg 300w, 
@@ -213,8 +220,8 @@
         </li>
 
         <li>
-          <article data-size="small" data-hypoallergenic="true">
-            <h3>Пудель</h3>
+          <article data-size="medium" data-hypoallergenic="true">
+            <h3><a href="details.html?breed=poodle">Пудель</a></h3>
             <img 
               src="images/poodle-300.jpg" 
               srcset="images/poodle-300.jpg 300w, 
@@ -277,7 +284,7 @@
 
     <h3>Цитата</h3>
     <blockquote>
-      <p>Until one has loved an animal, a part of one's soul remains unawakened.</p>
+      <p lang="en">Until one has loved an animal, a part of one's soul remains unawakened.</p>
     </blockquote>
     <p>Анатоль Франс</p>
 
@@ -292,7 +299,7 @@
   </aside>
 
   <footer id="contacts">
-    <p>Email: <a href="mailto:boberka26@gmail.com">boberka26@gmail.com</a></p>
+    <address>Email: <a href="mailto:boberka26@gmail.com">boberka26@gmail.com</a></address>
     <p>&copy; 2026 Шевченко Олександра</p>
     <p>Фотографії належать їхнім правовласникам.</p>
   </footer>
