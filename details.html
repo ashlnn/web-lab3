@@ -34,7 +34,14 @@
       </ul>
     </nav>
     
-
+    <figure>
+      <picture>
+        <source type="image/avif" srcset="images/golden-retriever-300.avif 300w, images/golden-retriever-600.avif 600w" sizes="300px">
+        <source type="image/webp" srcset="images/golden-retriever-300.webp 300w, images/golden-retriever-600.webp 600w" sizes="300px">
+        <img src="images/golden-retriever-600.jpg" srcset="images/golden-retriever-300.jpg 300w, images/golden-retriever-600.jpg 600w" sizes="300px" width="300" height="450" alt="Золотистий ретривер сидить і підіймає лапу" fetchpriority="high">
+      </picture>
+      <figcaption>Золотистий ретривер: дружелюбна й розумна порода.</figcaption>
+    </figure>
 
     <section id="description">
       <h2>Опис</h2>
@@ -56,6 +63,37 @@
         <dt>Гіпоалергенна</dt>
         <dd>Ні</dd>
       </dl>
+    </section>
+
+    <section id="sex-table">
+      <h2>Показники за статтю</h2>
+      <table>
+        <caption>Орієнтовні показники золотистого ретривера за статтю</caption>
+        <thead>
+          <tr>
+            <th scope="col">Показник</th>
+            <th scope="col">Самець</th>
+            <th scope="col">Самиця</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Середня вага</th>
+            <td><data value="34">34 кг</data></td>
+            <td><data value="29">29 кг</data></td>
+          </tr>
+          <tr>
+            <th scope="row">Висота в холці</th>
+            <td><data value="58">58 см</data></td>
+            <td><data value="54">54 см</data></td>
+          </tr>
+          <tr>
+            <th scope="row">Тривалість життя</th>
+            <td><data value="12">12 років</data></td>
+            <td><data value="12">12 років</data></td>
+          </tr>
+        </tbody>
+      </table>
     </section>
 
 
