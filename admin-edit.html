@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Редагування картки породи Золотистий ретривер.">
+  <title>Редагування: Золотистий ретривер – Каталог порід тварин</title>
+  <link rel="icon" href="favicon.ico">
+</head>
+<body>
+  <header>
+    <p>Каталог порід тварин</p>
+    <nav aria-label="Основна навігація">
+      <ul>
+        <li><a href="index.html">Каталог</a></li>
+        <li><a href="about.html">Про проєкт</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <nav aria-label="Хлібні крихти">
+      <ol>
+        <li><a href="admin.html">Адміністрування</a></li>
+        <li aria-current="page">Редагування: Золотистий ретривер</li>
+      </ol>
+    </nav>
+
+    <h1>Редагування: Золотистий ретривер</h1>
+    <p>Ця сторінка є навчальною імітацією адміністративного інтерфейсу. Поля заповнено наявними значеннями елемента.</p>
+
+    <form id="edit-item-form" action="admin-edit.html" method="get">
+      <input type="hidden" name="id" value="golden-retriever">
+
+      <fieldset>
+        <legend>Основні дані</legend>
+
+        <div>
+          <label for="edit-title">Назва породи (обов'язкове)</label>
+          <input id="edit-title" name="title" type="text" required minlength="2" maxlength="80" value="Золотистий ретривер">
+        </div>
+
+        <div>
+          <label for="edit-code">Код породи (обов'язкове)</label>
+          <input id="edit-code" name="code" type="text" required pattern="[A-Z]{2,4}-[0-9]{3}" value="DOG-001" aria-describedby="edit-code-hint">
+          <p id="edit-code-hint">Формат: від 2 до 4 великих латинських літер, дефіс і 3 цифри (наприклад, DOG-001).</p>
+        </div>
+
+        <div>
+          <label for="edit-category">Розмірна група (обов'язкове)</label>
+          <select id="edit-category" name="category" required>
+            <option value="">Оберіть розмірну групу</option>
+            <option value="small">Маленька</option>
+            <option value="medium">Середня</option>
+            <option value="large" selected>Велика</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="edit-weight">Середня вага, кг (обов'язкове)</label>
+          <input id="edit-weight" name="weight" type="number" required min="0.5" max="150" step="0.1" value="32" aria-describedby="edit-weight-hint">
+          <p id="edit-weight-hint">Від 0.5 до 150 кг, крок 0.1.</p>
+        </div>
+
+        <div>
+          <label for="edit-added-at">Дата додавання</label>
+          <input id="edit-added-at" name="addedAt" type="date" min="2020-01-01" max="2026-12-31" value="2026-12-11">
+        </div>
+
+        <div>
+          <label for="edit-image">Зображення породи</label>
+          <input id="edit-image" name="image" type="file" accept="image/jpeg,image/png,image/webp,image/avif" aria-describedby="edit-image-hint">
+          <p id="edit-image-hint">Поточний файл: images/golden-retriever-600.jpg. Якщо новий файл не обрано, зображення залишиться без змін.</p>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Опис і наявність</legend>
+
+        <div>
+          <label for="edit-description">Опис породи</label>
+          <textarea id="edit-description" name="description" rows="4" cols="40" maxlength="1000" aria-describedby="edit-description-hint">Доброзичлива та енергійна собака, яка чудово підходить для родини та легко знаходить спільну мову з дітьми.</textarea>
+          <p id="edit-description-hint">Не більше 1000 символів.</p>
+        </div>
+
+        <div>
+          <label>
+            <input id="edit-in-stock" name="inStock" type="checkbox" value="true" checked>
+            Є в наявності / актуально
+          </label>
+        </div>
+      </fieldset>
+
+      <button type="submit">Зберегти зміни</button>
+      <button type="reset">Скасувати зміни</button>
+      <p><a href="admin.html">Повернутися до адміністрування</a></p>
+    </form>
+  </main>
+
+  <footer>
+    <p><a href="admin.html">Адміністрування</a></p>
+    <address>
+      Email: <a href="mailto:boberka26@gmail.com">boberka26@gmail.com</a>
+    </address>
+    <p>&copy; 2026 Шевченко Олександра</p>
+  </footer>
+</body>
+</html>
