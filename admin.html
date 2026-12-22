@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Навчальна сторінка адміністрування каталогу порід тварин із таблицею та формою додавання.">
+  <title>Адміністрування – Каталог порід тварин</title>
+  <link rel="icon" href="favicon.ico">
+</head>
+<body>
+  <header>
+    <p>Каталог порід тварин</p>
+    <nav aria-label="Основна навігація">
+      <ul>
+        <li><a href="index.html">Каталог</a></li>
+        <li><a href="about.html">Про проєкт</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <h1>Адміністрування каталогу</h1>
+    <p>Ця сторінка є навчальною імітацією адміністративного інтерфейсу. У статичному проєкті її може відкрити будь-хто за прямою адресою, а справжнє розмежування доступу виконує сервер.</p>
+
+    <nav aria-label="На цій сторінці">
+      <ul>
+        <li><a href="#items">Елементи каталогу</a></li>
+        <li><a href="#add">Додати елемент</a></li>
+      </ul>
+    </nav>
+
+    <section id="items">
+      <h2>Елементи каталогу</h2>
+      <table>
+        <caption>Породи тварин у каталозі</caption>
+        <thead>
+          <tr>
+            <th scope="col">Назва</th>
+            <th scope="col">Категорія</th>
+            <th scope="col">Середня вага, кг</th>
+            <th scope="col">Наявність</th>
+            <th scope="col">Дії</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Золотистий ретривер</th>
+            <td>Велика</td>
+            <td><data value="32">32</data></td>
+            <td>Так</td>
+            <td><a href="admin-edit.html">Редагувати: Золотистий ретривер</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="add">
+      <h2>Додати елемент</h2>
+      <p>Поля з позначкою «обов'язкове» потрібно заповнити.</p>
+
+      <form id="item-form" action="admin.html" method="get">
+        <fieldset>
+          <legend>Основні дані</legend>
+
+          <div>
+            <label for="item-title">Назва породи (обов'язкове)</label>
+            <input id="item-title" name="title" type="text" required minlength="2" maxlength="80">
+          </div>
+
+          <div>
+            <label for="item-code">Код породи (обов'язкове)</label>
+            <input id="item-code" name="code" type="text" required pattern="[A-Z]{2,4}-[0-9]{3}" aria-describedby="item-code-hint">
+            <p id="item-code-hint">Формат: від 2 до 4 великих латинських літер, дефіс і 3 цифри (наприклад, DOG-001 або CAT-002).</p>
+          </div>
+
+          <div>
+            <label for="item-category">Розмірна група (обов'язкове)</label>
+            <select id="item-category" name="category" required>
+              <option value="">Оберіть розмірну групу</option>
+              <option value="small">Маленька</option>
+              <option value="medium">Середня</option>
+              <option value="large">Велика</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="item-weight">Середня вага, кг (обов'язкове)</label>
+            <input id="item-weight" name="weight" type="number" required min="0.5" max="150" step="0.1" aria-describedby="item-weight-hint">
+            <p id="item-weight-hint">Від 0.5 до 150 кг, крок 0.1 (наприклад, 32.5).</p>
+          </div>
+
+          <div>
+            <label for="item-added-at">Дата додавання</label>
+            <input id="item-added-at" name="addedAt" type="date" min="2020-01-01" max="2026-12-31">
+          </div>
+
+          <div>
+            <label for="item-image">Зображення породи</label>
+            <input id="item-image" name="image" type="file" accept="image/jpeg,image/png,image/webp,image/avif" aria-describedby="item-image-hint">
+            <p id="item-image-hint">Допустимі формати: JPEG, PNG, WebP або AVIF.</p>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Опис і наявність</legend>
+
+          <div>
+            <label for="item-description">Опис породи</label>
+            <textarea id="item-description" name="description" rows="4" cols="40" maxlength="1000" aria-describedby="item-description-hint"></textarea>
+            <p id="item-description-hint">Не більше 1000 символів.</p>
+          </div>
+
+          <div>
+            <label>
+              <input id="item-in-stock" name="inStock" type="checkbox" value="true">
+              Є в наявності / актуально
+            </label>
+          </div>
+        </fieldset>
+
+        <button type="submit">Додати</button>
+        <button type="reset">Очистити</button>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <p><a href="admin.html" aria-current="page">Адміністрування</a></p>
+    <address>
+      Email: <a href="mailto:boberka26@gmail.com">boberka26@gmail.com</a>
+    </address>
+    <p>&copy; 2026 Шевченко Олександра</p>
+  </footer>
+</body>
+</html>

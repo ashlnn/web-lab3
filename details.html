@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Золотистий ретривер: опис породи, характеристики та порівняння показників самця й самиці.">
+  <meta name="description" content="Золотистий ретривер: опис породи, характеристики, порівняння показників та форма відгуку і запиту на консультацію.">
   <title>Золотистий ретривер – Каталог порід тварин</title>
   <link rel="icon" href="favicon.ico" sizes="any">
 </head>
@@ -31,9 +31,10 @@
         <li><a href="#description">Опис</a></li>
         <li><a href="#characteristics">Характеристики</a></li>
         <li><a href="#sex-table">Показники за статтю</a></li>
+        <li><a href="#review">Відгук та консультація</a></li>
       </ul>
     </nav>
-    
+
     <figure>
       <picture>
         <source type="image/avif" srcset="images/golden-retriever-300.avif 300w, images/golden-retriever-600.avif 600w" sizes="300px">
@@ -49,6 +50,7 @@
       <p>Це <em>дуже</em> доброзичлива собака, яка легко знаходить спільну мову з дітьми та іншими тваринами. Порода добре піддається дресируванню, тому її часто обирають як собаку-помічника.</p>
       <p><mark>Увага:</mark> порода не є гіпоалергенною, оскільки сильно линяє.</p>
     </section>
+
     <section id="characteristics">
       <h2>Характеристики</h2>
       <dl>
@@ -96,11 +98,84 @@
       </table>
     </section>
 
+    <section id="review" aria-labelledby="review-heading">
+      <h2 id="review-heading">Відгук та запит на консультацію</h2>
+      <p>Поділіться враженнями про породу або залиште запит на консультацію. Поля з позначкою «обов'язкове» потрібно заповнити.</p>
 
-    
+      <form id="review-form" action="details.html" method="get">
+        <input type="hidden" name="breedId" value="golden-retriever">
+
+        <fieldset>
+          <legend>Контактні дані</legend>
+
+          <div>
+            <label for="review-name">Ім'я</label>
+            <input id="review-name" name="visitorName" type="text" maxlength="80" autocomplete="name">
+          </div>
+
+          <div>
+            <label for="review-email">Електронна пошта (обов'язкове)</label>
+            <input id="review-email" name="email" type="email" required autocomplete="email">
+          </div>
+
+          <div>
+            <label for="review-phone">Телефон</label>
+            <input id="review-phone" name="phone" type="tel" autocomplete="tel" pattern="\+380[0-9]{9}" aria-describedby="review-phone-hint">
+            <p id="review-phone-hint">Необов'язково. Формат: +380 і 9 цифр без пробілів (наприклад, +380501234567).</p>
+          </div>
+
+          <div>
+            <label for="review-date">Бажана дата зв'язку для консультації</label>
+            <input id="review-date" name="consultationDate" type="date" min="2026-12-22" max="2027-12-31">
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Ваш відгук</legend>
+
+          <fieldset>
+            <legend>Оцінка породи від 1 до 5 (обов'язкове)</legend>
+            <label><input id="rating-1" type="radio" name="rating" value="1" required> 1</label>
+            <label><input id="rating-2" type="radio" name="rating" value="2"> 2</label>
+            <label><input id="rating-3" type="radio" name="rating" value="3"> 3</label>
+            <label><input id="rating-4" type="radio" name="rating" value="4"> 4</label>
+            <label><input id="rating-5" type="radio" name="rating" value="5"> 5</label>
+          </fieldset>
+
+          <div>
+            <label for="review-topic">Тема консультації</label>
+            <input id="review-topic" name="topic" type="text" list="topic-list" maxlength="100" aria-describedby="review-topic-hint">
+            <datalist id="topic-list">
+              <option value="Харчування та раціон"></option>
+              <option value="Догляд за шерстю"></option>
+              <option value="Дресирування та соціалізація"></option>
+              <option value="Здоров'я та щеплення"></option>
+            </datalist>
+            <p id="review-topic-hint">Оберіть варіант зі списку або введіть власний.</p>
+          </div>
+
+          <div>
+            <label for="review-comment">Коментар або запитання</label>
+            <textarea id="review-comment" name="comment" rows="4" cols="40" minlength="10" maxlength="1000" aria-describedby="review-comment-hint"></textarea>
+            <p id="review-comment-hint">Необов'язково. Якщо заповнюєте, то від 10 до 1000 символів.</p>
+          </div>
+
+          <div>
+            <label>
+              <input id="review-agreement" name="agreement" type="checkbox" value="true" required>
+              Погоджуюсь з правилами публікації відгуків (обов'язкове)
+            </label>
+          </div>
+        </fieldset>
+
+        <button type="submit">Надіслати відгук</button>
+      </form>
+    </section>
+
     <p><a href="index.html#catalog">Повернутися до каталогу порід</a></p>
   </main>
   <footer id="contacts">
+    <p><a href="admin.html">Адміністрування</a></p>
     <address>Email: <a href="mailto:boberka26@gmail.com">boberka26@gmail.com</a></address>
     <p>&copy; 2026 Шевченко Олександра</p>
     <p>Фотографії належать їхнім правовласникам.</p>
