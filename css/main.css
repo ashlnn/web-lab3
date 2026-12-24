@@ -669,3 +669,57 @@
     background-color: var(--color-surface-alt);
   }
 }
+
+/* ==========================================================
+   5. ТЕМНА ТЕМА – перевизначення токенів
+   ========================================================== */
+@layer base {
+  /* ---- 2.2 Темна тема: перевизначення тих самих токенів ---- */
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --color-bg: #171c18;
+      --color-surface: #1f261f;
+      --color-surface-alt: #2a332a;
+      --color-text: #e8eadc;
+      --color-muted: #b4baa9;
+      --color-accent: #93c884;
+      --color-accent-hover: #b3dda6;
+      --color-accent-contrast: #12200f;
+      --color-border: #7e8672;
+      --color-focus: #f2b45e;
+      --color-error: #ff9d8e;
+      --color-mark: #5a4a12;
+
+      --color-header-bg: #26382a;
+      --color-header-text: #f0f1e4;
+      --color-header-hover: #31483a;
+      --color-header-current: #3a5640;
+
+      --badge-small-bg: #2e4a28;
+      --badge-small-text: #d6edc8;
+      --badge-medium-bg: #5b4716;
+      --badge-medium-text: #f6e4b0;
+      --badge-large-bg: #66391b;
+      --badge-large-text: #f5d5bd;
+
+      --shadow-card: 0 2px 6px rgb(0 0 0 / 50%);
+    }
+  }
+}
+
+/* ==========================================================
+   4. UTILITIES – допоміжні класи
+   ========================================================== */
+@layer utilities {
+  .u-muted {
+    color: var(--color-muted);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      transition: none;
+    }
+  }
+}
