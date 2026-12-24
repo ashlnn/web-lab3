@@ -6,20 +6,21 @@
   <meta name="description" content="Про проєкт: мета каталогу порід тварин, як ним користуватися, плани розвитку, відео про породу та часті запитання.">
   <title>Про проєкт – Каталог порід тварин</title>
   <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="stylesheet" href="css/main.css">
 </head>
 <body>
-  <header>
-    <p>Каталог порід тварин</p>
-    <nav aria-label="Основна навігація">
+  <header class="site-header">
+    <p class="site-header__name">Каталог порід тварин</p>
+    <nav class="site-nav" aria-label="Основна навігація">
       <ul>
         <li><a href="index.html">Каталог</a></li>
         <li><a href="about.html" aria-current="page">Про проєкт</a></li>
       </ul>
     </nav>
   </header>
-  <main>
+  <main class="page page--narrow">
     <h1>Про проєкт</h1>
-    <nav aria-label="На цій сторінці">
+    <nav class="page-nav" aria-label="На цій сторінці">
       <ul>
         <li><a href="#goal">Мета</a></li>
         <li><a href="#how-to">Як користуватися</a></li>
@@ -28,11 +29,11 @@
         <li><a href="#faq">Часті запитання</a></li>
       </ul>
     </nav>
-    <section id="goal">
+    <section class="section" id="goal">
       <h2>Мета каталогу</h2>
       <p>Каталог порід тварин створено як навчальний проєкт: він збирає основні відомості про породи собак і кішок, щоб їх було зручно порівнювати.</p>
     </section>
-    <section id="how-to">
+    <section class="section" id="how-to">
       <h2>Як користуватися каталогом</h2>
       <ol>
         <li>Відкрийте сторінку «Каталог».</li>
@@ -42,7 +43,7 @@
         <li>Порівняйте показники самця й самиці в таблиці.</li>
       </ol>
     </section>
-    <section id="plans">
+    <section class="section" id="plans">
       <h2>Плани розвитку</h2>
       <ul>
         <li>Стилі та адаптивна розкладка карток.</li>
@@ -50,41 +51,38 @@
         <li>Підключення даних із REST API.</li>
       </ul>
     </section>
-
-    <section id="video">
-      <h2>Відео інструкція</h2>
-      <figure>
-        <video controls preload="metadata" poster="media/golden-retriever-poster.jpg" width="640" height="360">
+    <section class="section" id="video">
+      <h2>Відео про породу</h2>
+      <figure class="media">
+        <video class="media__video" controls preload="metadata" poster="media/golden-retriever-poster.jpg" width="640" height="360">
           <source src="media/golden-retriever.webm" type="video/webm">
           <source src="media/golden-retriever.mp4" type="video/mp4">
           <track kind="captions" src="media/golden-retriever.uk.vtt" srclang="uk" label="Українська" default>
           <p>Ваш браузер не підтримує відео. <a href="media/golden-retriever.mp4">Завантажити відео про золотистого ретривера</a>.</p>
         </video>
-        <figcaption>Коротке відео інструкція користування.</figcaption>
+        <figcaption>Коротке відео про породу золотистий ретривер.</figcaption>
       </figure>
     </section>
-
-    <section id="faq">
+    <section class="section" id="faq">
       <h2>Часті запитання</h2>
-      <details name="faq">
-        <summary>Звідки взято дані про породи?</summary>
+      <details class="faq__item" name="faq">
+        <summary class="faq__question">Звідки взято дані про породи?</summary>
         <p>Дані зібрано з відкритих довідкових джерел про породи тварин.</p>
       </details>
-      <details name="faq">
-        <summary>Чому деякі породи гіпоалергенні?</summary>
+      <details class="faq__item" name="faq">
+        <summary class="faq__question">Чому деякі породи гіпоалергенні?</summary>
         <p>Такі породи менше линяють, тому алергени поширюються слабше. Повністю безпечних порід не існує.</p>
       </details>
-      <details name="faq">
-        <summary>Як зв'язатися з автором?</summary>
+      <details class="faq__item" name="faq">
+        <summary class="faq__question">Як зв'язатися з автором?</summary>
         <p>Напишіть на електронну пошту, вказану в підвалі сторінки.</p>
       </details>
     </section>
   </main>
-  <footer id="contacts">
-    <p><a href="admin.html">Адміністрування</a></p>
+  <footer class="site-footer" id="contacts">
     <address>Email: <a href="mailto:boberka26@gmail.com">boberka26@gmail.com</a></address>
     <p>&copy; 2026 Шевченко Олександра</p>
-    <p>Фотографії належать їхнім правовласникам.</p>
+    <p class="u-muted">Фотографії належать їхнім правовласникам.</p>
   </footer>
 </body>
 </html>
