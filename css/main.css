@@ -561,3 +561,111 @@
     margin-block: 0 var(--space-xs);
   }
 }
+
+/* ==========================================================
+   3. COMPONENTS – форми та кнопки
+   ========================================================== */
+@layer components {
+
+  /* ---- 3.11 Форми ---- */
+  .form__group {
+    min-inline-size: 0;
+    margin-inline: 0;
+    margin-block-end: var(--space-m);
+    padding: var(--space-m);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-m);
+    background-color: var(--color-surface);
+  }
+
+  .form__legend {
+    padding-inline: var(--space-s);
+    color: var(--color-accent);
+    font-family: var(--font-heading);
+    font-size: 1.1rem;
+    font-weight: 700;
+  }
+
+  .form__check {
+    inline-size: 1.1rem;
+    block-size: 1.1rem;
+    margin-inline-end: var(--space-xs);
+    accent-color: var(--color-accent);
+    vertical-align: middle;
+  }
+
+  .form__label {
+    display: inline-block;
+    margin-inline-end: var(--space-m);
+    margin-block-end: var(--space-xs);
+  }
+
+  .form__check:checked + .form__label {
+    color: var(--color-accent);
+    font-weight: 700;
+  }
+
+  .form__control {
+    display: block;
+    inline-size: 100%;
+    margin-block-end: var(--space-xs);
+    padding-block: var(--space-s);
+    padding-inline: var(--space-m);
+    border: 2px solid var(--color-border);
+    border-radius: var(--radius-s);
+    background-color: var(--color-surface);
+    color: var(--color-text);
+  }
+
+  .form__control::placeholder {
+    color: var(--color-muted);
+  }
+
+  .form__control:user-invalid {
+    border-color: var(--color-error);
+    border-width: 4px;
+  }
+
+  .form__hint {
+    margin-block: 0 var(--space-m);
+    color: var(--color-muted);
+    font-size: 0.875rem;
+  }
+
+  .form__control:user-invalid ~ .form__hint::before {
+    content: "\26A0  ";
+    color: var(--color-error);
+  }
+
+  /* ---- 3.12 Кнопки ---- */
+  .button {
+    display: inline-block;
+    margin-inline-end: var(--space-s);
+    padding-block: var(--space-s);
+    padding-inline: var(--space-l);
+    border: 2px solid var(--color-accent);
+    border-radius: var(--radius-s);
+    cursor: pointer;
+    font-weight: 700;
+    transition: background-color 0.15s;
+  }
+
+  .button--primary {
+    background-color: var(--color-accent);
+    color: var(--color-accent-contrast);
+  }
+
+  .button--primary:hover {
+    background-color: var(--color-accent-hover);
+    border-color: var(--color-accent-hover);
+  }
+
+  .button--secondary {
+    background-color: transparent;
+    color: var(--color-accent);
+  }
+
+  .button--secondary:hover {
+    background-color: var(--color-surface-alt);
+  }
+}
