@@ -1,0 +1,89 @@
+/* ==========================================================
+   Каталог порід тварин – спільна таблиця стилів (ЛР5)
+   Палітра: природні відтінки (мох, пісок, глина, кора)
+   Порядок шарів: reset -> base -> components -> utilities
+   ========================================================== */
+@layer reset, base, components, utilities;
+
+/* ==========================================================
+   1. RESET – скидання браузерних значень
+   ========================================================== */
+@layer reset {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+  }
+
+  img,
+  video {
+    max-inline-size: 100%;
+    block-size: auto;
+  }
+
+  input,
+  button,
+  select,
+  textarea {
+    font: inherit;
+  }
+}
+
+/* ==========================================================
+   2. BASE – токени (світла тема)
+   ========================================================== */
+@layer base {
+  /* ---- 2.1 Дизайн-токени: світла тема ---- */
+  :root {
+    color-scheme: light dark;
+
+    /* кольори */
+    --color-bg: #f3efe3;
+    --color-surface: #fffdf6;
+    --color-surface-alt: #e9e4d2;
+    --color-text: #25302a;
+    --color-muted: #566057;
+    --color-accent: #2f5d2e;
+    --color-accent-hover: #1f4420;
+    --color-accent-contrast: #ffffff;
+    --color-border: #7a8068;
+    --color-focus: #8a4b0f;
+    --color-error: #a4281b;
+    --color-mark: #f1dfa0;
+
+    /* шапка */
+    --color-header-bg: #2f4a2a;
+    --color-header-text: #f5f1e4;
+    --color-header-hover: #3b5a35;
+    --color-header-current: #4a6b43;
+
+    /* бейджі розмірних груп */
+    --badge-small-bg: #d3e5c1;
+    --badge-small-text: #1f3b18;
+    --badge-medium-bg: #efd9a0;
+    --badge-medium-text: #4a3406;
+    --badge-large-bg: #e4bfa3;
+    --badge-large-text: #5a2810;
+
+    /* шрифти */
+    --font-body: system-ui, "Segoe UI", Roboto, Arial, sans-serif;
+    --font-heading: Georgia, "Times New Roman", serif;
+
+    /* відступи */
+    --space-xs: 0.25rem;
+    --space-s: 0.5rem;
+    --space-m: 1rem;
+    --space-l: 1.5rem;
+    --space-xl: 2.5rem;
+
+    /* радіуси й тіні */
+    --radius-s: 6px;
+    --radius-m: 12px;
+    --radius-pill: 999px;
+    --shadow-card: 0 2px 6px rgb(37 48 42 / 15%);
+  }
+}
