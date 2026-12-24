@@ -181,3 +181,383 @@
     color: var(--color-accent-contrast);
   }
 }
+
+/* ==========================================================
+   3. COMPONENTS – компоненти (BEM)
+   ========================================================== */
+@layer components {
+
+  /* ---- 3.1 Шапка та головне меню ---- */
+  .site-header {
+    background-color: var(--color-header-bg);
+    color: var(--color-header-text);
+    padding-block: var(--space-m);
+    padding-inline: var(--space-m);
+  }
+
+  .site-header__name {
+    margin-block: 0 var(--space-s);
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    font-weight: 700;
+  }
+
+  .site-nav > ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .site-nav li {
+    display: inline-block;
+    margin-inline-end: var(--space-s);
+  }
+
+  .site-nav a {
+    display: inline-block;
+    padding-block: var(--space-xs);
+    padding-inline: var(--space-m);
+    border-radius: var(--radius-s);
+    color: var(--color-header-text);
+    text-decoration: none;
+    transition: background-color 0.15s;
+  }
+
+  .site-nav a:hover {
+    background-color: var(--color-header-hover);
+    color: var(--color-header-text);
+  }
+
+  .site-nav a[aria-current="page"] {
+    background-color: var(--color-header-current);
+    font-weight: 700;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.3em;
+  }
+
+  .site-header :focus-visible {
+    outline-color: var(--color-header-text);
+  }
+
+  /* ---- 3.2 Основний вміст сторінки ---- */
+  .page {
+    margin-inline: auto;
+    padding-block: var(--space-m) var(--space-xl);
+    padding-inline: var(--space-m);
+    max-inline-size: 60rem;
+  }
+
+  .page--narrow {
+    max-inline-size: 65ch;
+  }
+
+  .page > h1:first-child,
+  .breadcrumbs + h1 {
+    margin-block-start: var(--space-m);
+  }
+
+  .section {
+    margin-block-start: var(--space-xl);
+  }
+
+  .section > h2 {
+    margin-block-start: 0;
+    padding-block-end: var(--space-xs);
+    border-block-end: 2px solid var(--color-accent);
+  }
+
+  .section > h2 + p {
+    margin-block-start: var(--space-m);
+  }
+
+  /* ---- 3.3 Навігація на сторінці та хлібні крихти ---- */
+  .page-nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .page-nav li {
+    display: inline-block;
+    margin-block-end: var(--space-xs);
+    margin-inline-end: var(--space-s);
+  }
+
+  .page-nav a {
+    display: inline-block;
+    padding-block: var(--space-xs);
+    padding-inline: var(--space-m);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-pill);
+    background-color: var(--color-surface);
+    text-decoration: none;
+  }
+
+  .page-nav a:hover {
+    background-color: var(--color-surface-alt);
+  }
+
+  .breadcrumbs ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    font-size: 0.9rem;
+  }
+
+  .breadcrumbs li {
+    display: inline;
+  }
+
+  .breadcrumbs li + li::before {
+    content: "/";
+    padding-inline: var(--space-s);
+    color: var(--color-muted);
+  }
+
+  .breadcrumbs [aria-current="page"] {
+    color: var(--color-muted);
+    font-weight: 700;
+  }
+
+  /* ---- 3.4 Каталог і картки ---- */
+  .catalog {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .catalog__item {
+    margin-block-end: var(--space-l);
+  }
+
+  .card {
+    padding: var(--space-l);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-m);
+    background-color: var(--color-surface);
+    box-shadow: var(--shadow-card);
+  }
+
+  .card__title {
+    margin-block: 0 var(--space-m);
+  }
+
+  .card__title a {
+    color: inherit;
+    text-decoration-thickness: 2px;
+  }
+
+  .card__title a:hover {
+    color: var(--color-accent);
+  }
+
+  .card__image {
+    display: block;
+    margin-block-end: var(--space-m);
+    border-radius: var(--radius-s);
+  }
+
+  .card__text {
+    margin-block: var(--space-m) 0;
+  }
+
+  /* стан «гіпоалергенна» – селектор атрибута */
+  .card[data-hypoallergenic="true"] {
+    border-width: 3px;
+    border-color: var(--color-accent);
+  }
+
+  .card[data-hypoallergenic="true"]::before {
+    content: "Гіпоалергенна";
+    display: inline-block;
+    margin-block-end: var(--space-s);
+    padding-block: var(--space-xs);
+    padding-inline: var(--space-m);
+    border-radius: var(--radius-pill);
+    background-color: var(--color-accent);
+    color: var(--color-accent-contrast);
+    font-size: 0.875rem;
+    font-weight: 700;
+  }
+
+  /* протилежний стан – :has() */
+  .card:has(.facts__value--no) {
+    border-style: dashed;
+    background-color: var(--color-surface-alt);
+  }
+
+  /* ---- 3.5 Список характеристик і бейджі ---- */
+  .facts {
+    margin: 0;
+  }
+
+  .facts dt {
+    margin-block-start: var(--space-s);
+    color: var(--color-muted);
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  .facts dd {
+    margin-inline-start: 0;
+    padding-block-end: var(--space-xs);
+    border-block-end: 1px dashed var(--color-border);
+  }
+
+  .facts__value--yes {
+    color: var(--color-accent);
+    font-weight: 700;
+  }
+
+  .facts__value--no {
+    color: var(--color-muted);
+  }
+
+  .facts dd.badge {
+    display: block;
+    inline-size: fit-content;
+    margin-block-start: var(--space-xs);
+    padding-block: var(--space-xs);
+    padding-inline: var(--space-m);
+    border: 0;
+    border-radius: var(--radius-pill);
+    font-size: 0.9rem;
+    font-weight: 700;
+  }
+
+  .badge[data-size="small"] {
+    background-color: var(--badge-small-bg);
+    color: var(--badge-small-text);
+  }
+
+  .badge[data-size="medium"] {
+    background-color: var(--badge-medium-bg);
+    color: var(--badge-medium-text);
+  }
+
+  .badge[data-size="large"] {
+    background-color: var(--badge-large-bg);
+    color: var(--badge-large-text);
+  }
+
+  /* ---- 3.6 Медіа ---- */
+  .media {
+    margin-inline: 0;
+    margin-block: var(--space-m);
+  }
+
+  .media__image,
+  .media__video {
+    display: block;
+    border-radius: var(--radius-m);
+  }
+
+  .media figcaption {
+    margin-block-start: var(--space-xs);
+    color: var(--color-muted);
+    font-size: 0.9rem;
+  }
+
+  /* ---- 3.7 Таблиця даних ---- */
+  .data-table {
+    inline-size: 100%;
+    border-collapse: collapse;
+    background-color: var(--color-surface);
+  }
+
+  .data-table caption {
+    padding-block-end: var(--space-s);
+    color: var(--color-muted);
+    font-weight: 700;
+    text-align: start;
+  }
+
+  .data-table th,
+  .data-table td {
+    padding-block: var(--space-s);
+    padding-inline: var(--space-m);
+    border-block-end: 1px solid var(--color-border);
+    text-align: start;
+  }
+
+  .data-table thead th {
+    background-color: var(--color-header-bg);
+    color: var(--color-header-text);
+  }
+
+  .data-table tbody tr:nth-child(even) {
+    background-color: var(--color-surface-alt);
+  }
+
+  .data-table tbody th {
+    font-weight: 700;
+  }
+
+  .data-table .data-table__num {
+    font-variant-numeric: tabular-nums;
+    text-align: end;
+  }
+
+  /* ---- 3.8 Часті запитання (details) ---- */
+  .faq__item {
+    padding-inline: var(--space-m);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-m);
+    background-color: var(--color-surface);
+  }
+
+  .faq__item ~ .faq__item {
+    margin-block-start: var(--space-s);
+  }
+
+  .faq__question {
+    padding-block: var(--space-m);
+    cursor: pointer;
+    font-weight: 700;
+  }
+
+  .faq__question::marker {
+    content: "+ ";
+    color: var(--color-accent);
+  }
+
+  .faq__item[open] > .faq__question::marker {
+    content: "– ";
+  }
+
+  .faq__item > p {
+    margin-block: 0;
+    padding-block-end: var(--space-m);
+  }
+
+  /* ---- 3.9 Додатковий блок (aside) ---- */
+  .extra {
+    margin-block: var(--space-xl);
+    margin-inline: auto;
+    padding: var(--space-l);
+    max-inline-size: 60rem;
+    background-color: var(--color-surface-alt);
+    border-radius: var(--radius-m);
+  }
+
+  .extra blockquote {
+    padding-inline-start: var(--space-m);
+    border-inline-start: 4px solid var(--color-accent);
+    font-style: italic;
+  }
+
+  /* ---- 3.10 Підвал ---- */
+  .site-footer {
+    padding-block: var(--space-l);
+    padding-inline: var(--space-m);
+    border-block-start: 4px solid var(--color-accent);
+    background-color: var(--color-surface-alt);
+  }
+
+  .site-footer > * {
+    margin-block: 0 var(--space-xs);
+  }
+}
