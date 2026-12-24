@@ -87,3 +87,97 @@
     --shadow-card: 0 2px 6px rgb(37 48 42 / 15%);
   }
 }
+
+/* ==========================================================
+   2. BASE – типографіка та базові елементи
+   ========================================================== */
+@layer base {
+  /* ---- 2.3 Документ і типографіка ---- */
+  html {
+    font-size: 100%;
+  }
+
+  body {
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    font-family: var(--font-body);
+    line-height: 1.6;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-heading);
+    line-height: 1.25;
+    margin-block: var(--space-l) var(--space-s);
+  }
+
+  h1 {
+    font-size: 2.25rem;
+  }
+
+  h2 {
+    font-size: 1.6rem;
+  }
+
+  h3 {
+    font-size: 1.25rem;
+  }
+
+  p {
+    margin-block: 0 var(--space-m);
+  }
+
+  ul,
+  ol {
+    padding-inline-start: var(--space-l);
+  }
+
+  /* ---- 2.4 Посилання ---- */
+  a {
+    color: var(--color-accent);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+  }
+
+  a:hover {
+    color: var(--color-accent-hover);
+    text-decoration-thickness: 2px;
+  }
+
+  /* ---- 2.5 Текстові елементи ---- */
+  mark {
+    background-color: var(--color-mark);
+    color: var(--color-text);
+    padding-inline: var(--space-xs);
+  }
+
+  abbr[title] {
+    text-decoration-style: dotted;
+  }
+
+  address {
+    font-style: normal;
+  }
+
+  data {
+    color: var(--color-accent);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+
+  blockquote {
+    margin-inline: 0;
+  }
+
+  /* ---- 2.6 Фокус і виділення ---- */
+  :focus-visible {
+    outline: 3px solid var(--color-focus);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background-color: var(--color-accent);
+    color: var(--color-accent-contrast);
+  }
+}
