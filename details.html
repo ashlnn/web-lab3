@@ -17,6 +17,11 @@
         <li><a href="about.html">Про проєкт</a></li>
       </ul>
     </nav>
+    <form class="site-search" role="search" action="index.html" method="get">
+      <label class="u-visually-hidden" for="site-search">Пошук порід</label>
+      <input class="form__control" type="search" id="site-search" name="q" placeholder="Пошук порід">
+      <button class="button" type="submit">Шукати</button>
+    </form>
   </header>
   <main class="page page--narrow">
     <nav class="breadcrumbs" aria-label="Хлібні крихти">
@@ -29,39 +34,51 @@
     <h1>Золотистий ретривер</h1>
     <nav class="page-nav" aria-label="На цій сторінці">
       <ul>
-        <li><a href="#description">Опис</a></li>
         <li><a href="#characteristics">Характеристики</a></li>
+        <li><a href="#description">Опис</a></li>
         <li><a href="#sex-table">Показники за статтю</a></li>
       </ul>
     </nav>
-    <figure class="media">
-      <picture>
-        <source type="image/avif" srcset="images/golden-retriever-300.avif 300w, images/golden-retriever-600.avif 600w" sizes="300px">
-        <source type="image/webp" srcset="images/golden-retriever-300.webp 300w, images/golden-retriever-600.webp 600w" sizes="300px">
-        <img class="media__image" src="images/golden-retriever-600.jpg" srcset="images/golden-retriever-300.jpg 300w, images/golden-retriever-600.jpg 600w" sizes="300px" width="300" height="450" alt="Золотистий ретривер сидить і підіймає лапу" fetchpriority="high">
-      </picture>
-      <figcaption>Золотистий ретривер: дружелюбна й розумна порода.</figcaption>
-    </figure>
+    <div class="details-top">
+      <figure class="media">
+        <picture>
+          <source type="image/avif" srcset="images/golden-retriever-300.avif 300w, images/golden-retriever-600.avif 600w" sizes="300px">
+          <source type="image/webp" srcset="images/golden-retriever-300.webp 300w, images/golden-retriever-600.webp 600w" sizes="300px">
+          <img class="media__image" src="images/golden-retriever-600.jpg" srcset="images/golden-retriever-300.jpg 300w, images/golden-retriever-600.jpg 600w" sizes="300px" width="300" height="450" alt="Золотистий ретривер сидить і підіймає лапу" fetchpriority="high">
+        </picture>
+        <figcaption>Золотистий ретривер: дружелюбна й розумна порода.</figcaption>
+      </figure>
+      <section class="section" id="characteristics">
+        <h2>Характеристики</h2>
+        <dl class="facts facts--row">
+          <div class="facts__row">
+            <dt>Категорія</dt>
+            <dd class="badge" data-size="large">Велика</dd>
+          </div>
+          <div class="facts__row">
+            <dt>Середня вага</dt>
+            <dd><data value="32">32 кг</data></dd>
+          </div>
+          <div class="facts__row">
+            <dt>Тривалість життя</dt>
+            <dd><data value="12">12 років</data></dd>
+          </div>
+          <div class="facts__row">
+            <dt>Характер</dt>
+            <dd>Дружелюбний, розумний, вірний</dd>
+          </div>
+          <div class="facts__row">
+            <dt>Гіпоалергенна</dt>
+            <dd class="facts__value facts__value--no">Ні</dd>
+          </div>
+        </dl>
+      </section>
+    </div>
     <section class="section" id="description">
       <h2>Опис</h2>
       <p><strong>Золотистий ретривер</strong> – мисливська порода, виведена в Шотландії у XIX столітті. За класифікацією <abbr title="Міжнародна кінологічна федерація">FCI</abbr> належить до групи ретриверів.</p>
       <p>Це <em>дуже</em> доброзичлива собака, яка легко знаходить спільну мову з дітьми та іншими тваринами. Порода добре піддається дресируванню, тому її часто обирають як собаку-помічника.</p>
       <p><mark>Увага:</mark> порода не є гіпоалергенною, оскільки сильно линяє.</p>
-    </section>
-    <section class="section" id="characteristics">
-      <h2>Характеристики</h2>
-      <dl class="facts">
-        <dt>Категорія</dt>
-        <dd class="badge" data-size="large">Велика</dd>
-        <dt>Середня вага</dt>
-        <dd><data value="32">32 кг</data></dd>
-        <dt>Тривалість життя</dt>
-        <dd><data value="12">12 років</data></dd>
-        <dt>Характер</dt>
-        <dd>Дружелюбний, розумний, вірний</dd>
-        <dt>Гіпоалергенна</dt>
-        <dd class="facts__value facts__value--no">Ні</dd>
-      </dl>
     </section>
     <section class="section" id="sex-table">
       <h2>Показники за статтю</h2>

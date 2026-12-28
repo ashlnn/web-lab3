@@ -17,6 +17,11 @@
         <li><a href="about.html">Про проєкт</a></li>
       </ul>
     </nav>
+    <form class="site-search" role="search" action="index.html" method="get">
+      <label class="u-visually-hidden" for="site-search">Пошук порід</label>
+      <input class="form__control" type="search" id="site-search" name="q" placeholder="Пошук порід">
+      <button class="button" type="submit">Шукати</button>
+    </form>
   </header>
   <main class="page">
     <h1>Породи тварин</h1>
@@ -35,25 +40,43 @@
     </article>
     <section class="section" id="filters">
       <h2>Фільтри</h2>
-      <form class="form" action="#" method="get">
+      <form class="filters" action="#catalog" method="get">
+        <p class="filters__field">
+          <label for="filter-q">Пошук за назвою</label>
+          <input class="form__control" type="search" id="filter-q" name="q" placeholder="Наприклад, пудель">
+        </p>
+        <p class="filters__field">
+          <label for="filter-sort">Сортування</label>
+          <select class="form__control" id="filter-sort" name="sort">
+            <option value="name">За назвою</option>
+            <option value="weight">За вагою</option>
+            <option value="life">За тривалістю життя</option>
+          </select>
+        </p>
         <fieldset class="form__group">
           <legend class="form__legend">Розмірна група</legend>
-          <input class="form__check" type="radio" id="size-all" name="size" value="all" checked>
-          <label class="form__label" for="size-all">Усі</label>
-          <input class="form__check" type="radio" id="size-small" name="size" value="small">
-          <label class="form__label" for="size-small">Маленькі</label>
-          <input class="form__check" type="radio" id="size-medium" name="size" value="medium">
-          <label class="form__label" for="size-medium">Середні</label>
-          <input class="form__check" type="radio" id="size-large" name="size" value="large">
-          <label class="form__label" for="size-large">Великі</label>
+          <div class="chips">
+            <input class="chip__input" type="radio" id="size-all" name="size" value="all" checked>
+            <label class="chip" for="size-all">Усі</label>
+            <input class="chip__input" type="radio" id="size-small" name="size" value="small">
+            <label class="chip" for="size-small">Маленькі</label>
+            <input class="chip__input" type="radio" id="size-medium" name="size" value="medium">
+            <label class="chip" for="size-medium">Середні</label>
+            <input class="chip__input" type="radio" id="size-large" name="size" value="large">
+            <label class="chip" for="size-large">Великі</label>
+          </div>
         </fieldset>
         <fieldset class="form__group">
           <legend class="form__legend">Ознаки</legend>
-          <input class="form__check" type="checkbox" id="hypoallergenic" name="feature" value="hypoallergenic">
-          <label class="form__label" for="hypoallergenic">Гіпоалергенна</label>
+          <div class="form__row">
+            <input class="form__check" type="checkbox" id="hypoallergenic" name="feature" value="hypoallergenic">
+            <label for="hypoallergenic">Гіпоалергенна</label>
+          </div>
         </fieldset>
-        <button class="button button--primary" type="submit">Застосувати</button>
-        <button class="button button--secondary" type="reset">Скинути</button>
+        <div class="form__actions">
+          <button class="button button--primary" type="submit">Застосувати</button>
+          <button class="button button--secondary" type="reset">Скинути</button>
+        </div>
       </form>
     </section>
     <section class="section" id="catalog">
@@ -72,18 +95,18 @@
               alt="Фото породи Золотистий ретривер"
               fetchpriority="high">
             <dl class="facts">
-              <dt>Категорія</dt>
-              <dd class="badge" data-size="large">Велика</dd>
-              <dt>Середня вага</dt>
-              <dd><data value="32">32 кг</data></dd>
               <dt>Тривалість життя</dt>
               <dd><data value="12">12 років</data></dd>
               <dt>Характер</dt>
               <dd>Дружелюбний, розумний, вірний</dd>
-              <dt>Гіпоалергенна</dt>
-              <dd class="facts__value facts__value--no">Ні</dd>
             </dl>
             <p class="card__text">Доброзичлива та енергійна собака, яка чудово підходить для родини та легко знаходить спільну мову з дітьми.</p>
+            <footer class="card__footer">
+              <p class="card__weight">Середня вага: <data value="32">32 кг</data></p>
+              <p class="badge" data-size="large">Велика порода</p>
+              <p class="card__state card__state--no">Не гіпоалергенна</p>
+              <a class="card__link" href="details.html?breed=golden-retriever" aria-label="Детальніше про породу Золотистий ретривер">Детальніше</a>
+            </footer>
           </article>
         </li>
         <li class="catalog__item">
@@ -99,18 +122,18 @@
               alt="Фото породи Мейн-кун"
               loading="lazy">
             <dl class="facts">
-              <dt>Категорія</dt>
-              <dd class="badge" data-size="large">Велика</dd>
-              <dt>Середня вага</dt>
-              <dd><data value="8">8 кг</data></dd>
               <dt>Тривалість життя</dt>
               <dd><data value="14">14 років</data></dd>
               <dt>Характер</dt>
               <dd>Спокійний, лагідний, товариський</dd>
-              <dt>Гіпоалергенна</dt>
-              <dd class="facts__value facts__value--no">Ні</dd>
             </dl>
             <p class="card__text">Одна з найбільших домашніх кішок із величною зовнішністю та напрочуд м'яким і добрим характером.</p>
+            <footer class="card__footer">
+              <p class="card__weight">Середня вага: <data value="8">8 кг</data></p>
+              <p class="badge" data-size="large">Велика порода</p>
+              <p class="card__state card__state--no">Не гіпоалергенна</p>
+              <a class="card__link" href="details.html?breed=maine-coon" aria-label="Детальніше про породу Мейн-кун">Детальніше</a>
+            </footer>
           </article>
         </li>
         <li class="catalog__item">
@@ -126,18 +149,18 @@
               alt="Фото породи Французький бульдог"
               loading="lazy">
             <dl class="facts">
-              <dt>Категорія</dt>
-              <dd class="badge" data-size="small">Маленька</dd>
-              <dt>Середня вага</dt>
-              <dd><data value="11">11 кг</data></dd>
               <dt>Тривалість життя</dt>
               <dd><data value="11">11 років</data></dd>
               <dt>Характер</dt>
               <dd>Грайливий, лагідний, активний</dd>
-              <dt>Гіпоалергенна</dt>
-              <dd class="facts__value facts__value--no">Ні</dd>
             </dl>
             <p class="card__text">Компактна та товариська собака, яка обожнює увагу власників і чудово адаптується до життя в квартирі.</p>
+            <footer class="card__footer">
+              <p class="card__weight">Середня вага: <data value="11">11 кг</data></p>
+              <p class="badge" data-size="small">Маленька порода</p>
+              <p class="card__state card__state--no">Не гіпоалергенна</p>
+              <a class="card__link" href="details.html?breed=french-bulldog" aria-label="Детальніше про породу Французький бульдог">Детальніше</a>
+            </footer>
           </article>
         </li>
         <li class="catalog__item">
@@ -153,18 +176,18 @@
               alt="Фото породи Шотландська висловуха"
               loading="lazy">
             <dl class="facts">
-              <dt>Категорія</dt>
-              <dd class="badge" data-size="medium">Середня</dd>
-              <dt>Середня вага</dt>
-              <dd><data value="4">4 кг</data></dd>
               <dt>Тривалість життя</dt>
               <dd><data value="13">13 років</data></dd>
               <dt>Характер</dt>
               <dd>Миролюбна, лагідна, спокійна</dd>
-              <dt>Гіпоалергенна</dt>
-              <dd class="facts__value facts__value--no">Ні</dd>
             </dl>
             <p class="card__text">Вродлива кішка з унікальною будовою вушок та дуже врівноваженим характером.</p>
+            <footer class="card__footer">
+              <p class="card__weight">Середня вага: <data value="4">4 кг</data></p>
+              <p class="badge" data-size="medium">Середня порода</p>
+              <p class="card__state card__state--no">Не гіпоалергенна</p>
+              <a class="card__link" href="details.html?breed=scottish-fold" aria-label="Детальніше про породу Шотландська висловуха">Детальніше</a>
+            </footer>
           </article>
         </li>
         <li class="catalog__item">
@@ -180,18 +203,18 @@
               alt="Фото породи Німецька вівчарка"
               loading="lazy">
             <dl class="facts">
-              <dt>Категорія</dt>
-              <dd class="badge" data-size="large">Велика</dd>
-              <dt>Середня вага</dt>
-              <dd><data value="35">35 кг</data></dd>
               <dt>Тривалість життя</dt>
               <dd><data value="13">13 років</data></dd>
               <dt>Характер</dt>
               <dd>Віддана, розумна, відважна</dd>
-              <dt>Гіпоалергенна</dt>
-              <dd class="facts__value facts__value--no">Ні</dd>
             </dl>
             <p class="card__text">Одна з найрозумніших і найслухняніших порід, яка ідеально підходить для служби та захисту.</p>
+            <footer class="card__footer">
+              <p class="card__weight">Середня вага: <data value="35">35 кг</data></p>
+              <p class="badge" data-size="large">Велика порода</p>
+              <p class="card__state card__state--no">Не гіпоалергенна</p>
+              <a class="card__link" href="details.html?breed=german-shepherd" aria-label="Детальніше про породу Німецька вівчарка">Детальніше</a>
+            </footer>
           </article>
         </li>
         <li class="catalog__item">
@@ -207,18 +230,18 @@
               alt="Фото породи Пудель"
               loading="lazy">
             <dl class="facts">
-              <dt>Категорія</dt>
-              <dd class="badge" data-size="medium">Середня</dd>
-              <dt>Середня вага</dt>
-              <dd><data value="20">20 кг</data></dd>
               <dt>Тривалість життя</dt>
               <dd><data value="15">15 років</data></dd>
               <dt>Характер</dt>
               <dd>Енергійний, надзвичайно розумний</dd>
-              <dt>Гіпоалергенна</dt>
-              <dd class="facts__value facts__value--yes">Так</dd>
             </dl>
             <p class="card__text">Високоінтелектуальна та активна порода з кучерявою шерстю, яка вирізняється гіпоалергенними властивостями.</p>
+            <footer class="card__footer">
+              <p class="card__weight">Середня вага: <data value="20">20 кг</data></p>
+              <p class="badge" data-size="medium">Середня порода</p>
+              <p class="card__state card__state--yes">Гіпоалергенна</p>
+              <a class="card__link" href="details.html?breed=poodle" aria-label="Детальніше про породу Пудель">Детальніше</a>
+            </footer>
           </article>
         </li>
       </ul>
