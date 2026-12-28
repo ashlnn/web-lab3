@@ -7,6 +7,8 @@
   <title>Породи тварин – Каталог порід тварин</title>
   <link rel="icon" href="favicon.ico" sizes="any">
   <link rel="stylesheet" href="css/main.css">
+  <script type="module" src="js/main.js"></script>
+  <script type="module" src="js/tests.js"></script>
 </head>
 <body>
   <header class="site-header">
@@ -40,9 +42,9 @@
     </article>
     <section class="section" id="filters">
       <h2>Фільтри</h2>
-      <form class="filters" action="#catalog" method="get">
+      <form class="filters" id="filters-form" action="#catalog" method="get">
         <p class="filters__field">
-          <label for="filter-q">Пошук за назвою</label>
+          <label for="filter-q">Пошук за назвою й характером</label>
           <input class="form__control" type="search" id="filter-q" name="q" placeholder="Наприклад, пудель">
         </p>
         <p class="filters__field">
@@ -81,172 +83,12 @@
     </section>
     <section class="section" id="catalog">
       <h2>Каталог порід</h2>
-      <ul class="catalog">
-        <li class="catalog__item">
-          <article class="card" data-size="large" data-hypoallergenic="false">
-            <h3 class="card__title"><a href="details.html?breed=golden-retriever">Золотистий ретривер</a></h3>
-            <img
-              class="card__image"
-              src="images/golden-retriever-300.jpg"
-              srcset="images/golden-retriever-300.jpg 300w, images/golden-retriever-600.jpg 600w"
-              sizes="300px"
-              width="300"
-              height="450"
-              alt="Фото породи Золотистий ретривер"
-              fetchpriority="high">
-            <dl class="facts">
-              <dt>Тривалість життя</dt>
-              <dd><data value="12">12 років</data></dd>
-              <dt>Характер</dt>
-              <dd>Дружелюбний, розумний, вірний</dd>
-            </dl>
-            <p class="card__text">Доброзичлива та енергійна собака, яка чудово підходить для родини та легко знаходить спільну мову з дітьми.</p>
-            <footer class="card__footer">
-              <p class="card__weight">Середня вага: <data value="32">32 кг</data></p>
-              <p class="badge" data-size="large">Велика порода</p>
-              <p class="card__state card__state--no">Не гіпоалергенна</p>
-              <a class="card__link" href="details.html?breed=golden-retriever" aria-label="Детальніше про породу Золотистий ретривер">Детальніше</a>
-            </footer>
-          </article>
-        </li>
-        <li class="catalog__item">
-          <article class="card" data-size="large" data-hypoallergenic="false">
-            <h3 class="card__title"><a href="details.html?breed=maine-coon">Мейн-кун</a></h3>
-            <img
-              class="card__image"
-              src="images/maine-coon-300.jpg"
-              srcset="images/maine-coon-300.jpg 300w, images/maine-coon-600.jpg 600w"
-              sizes="300px"
-              width="300"
-              height="450"
-              alt="Фото породи Мейн-кун"
-              loading="lazy">
-            <dl class="facts">
-              <dt>Тривалість життя</dt>
-              <dd><data value="14">14 років</data></dd>
-              <dt>Характер</dt>
-              <dd>Спокійний, лагідний, товариський</dd>
-            </dl>
-            <p class="card__text">Одна з найбільших домашніх кішок із величною зовнішністю та напрочуд м'яким і добрим характером.</p>
-            <footer class="card__footer">
-              <p class="card__weight">Середня вага: <data value="8">8 кг</data></p>
-              <p class="badge" data-size="large">Велика порода</p>
-              <p class="card__state card__state--no">Не гіпоалергенна</p>
-              <a class="card__link" href="details.html?breed=maine-coon" aria-label="Детальніше про породу Мейн-кун">Детальніше</a>
-            </footer>
-          </article>
-        </li>
-        <li class="catalog__item">
-          <article class="card" data-size="small" data-hypoallergenic="false">
-            <h3 class="card__title"><a href="details.html?breed=french-bulldog">Французький бульдог</a></h3>
-            <img
-              class="card__image"
-              src="images/french-bulldog-300.jpg"
-              srcset="images/french-bulldog-300.jpg 300w, images/french-bulldog-600.jpg 600w"
-              sizes="300px"
-              width="300"
-              height="450"
-              alt="Фото породи Французький бульдог"
-              loading="lazy">
-            <dl class="facts">
-              <dt>Тривалість життя</dt>
-              <dd><data value="11">11 років</data></dd>
-              <dt>Характер</dt>
-              <dd>Грайливий, лагідний, активний</dd>
-            </dl>
-            <p class="card__text">Компактна та товариська собака, яка обожнює увагу власників і чудово адаптується до життя в квартирі.</p>
-            <footer class="card__footer">
-              <p class="card__weight">Середня вага: <data value="11">11 кг</data></p>
-              <p class="badge" data-size="small">Маленька порода</p>
-              <p class="card__state card__state--no">Не гіпоалергенна</p>
-              <a class="card__link" href="details.html?breed=french-bulldog" aria-label="Детальніше про породу Французький бульдог">Детальніше</a>
-            </footer>
-          </article>
-        </li>
-        <li class="catalog__item">
-          <article class="card" data-size="medium" data-hypoallergenic="false">
-            <h3 class="card__title"><a href="details.html?breed=scottish-fold">Шотландська висловуха</a></h3>
-            <img
-              class="card__image"
-              src="images/scottish-fold-300.jpg"
-              srcset="images/scottish-fold-300.jpg 300w, images/scottish-fold-600.jpg 600w"
-              sizes="300px"
-              width="300"
-              height="450"
-              alt="Фото породи Шотландська висловуха"
-              loading="lazy">
-            <dl class="facts">
-              <dt>Тривалість життя</dt>
-              <dd><data value="13">13 років</data></dd>
-              <dt>Характер</dt>
-              <dd>Миролюбна, лагідна, спокійна</dd>
-            </dl>
-            <p class="card__text">Вродлива кішка з унікальною будовою вушок та дуже врівноваженим характером.</p>
-            <footer class="card__footer">
-              <p class="card__weight">Середня вага: <data value="4">4 кг</data></p>
-              <p class="badge" data-size="medium">Середня порода</p>
-              <p class="card__state card__state--no">Не гіпоалергенна</p>
-              <a class="card__link" href="details.html?breed=scottish-fold" aria-label="Детальніше про породу Шотландська висловуха">Детальніше</a>
-            </footer>
-          </article>
-        </li>
-        <li class="catalog__item">
-          <article class="card" data-size="large" data-hypoallergenic="false">
-            <h3 class="card__title"><a href="details.html?breed=german-shepherd">Німецька вівчарка</a></h3>
-            <img
-              class="card__image"
-              src="images/german-shepherd-300.jpg"
-              srcset="images/german-shepherd-300.jpg 300w, images/german-shepherd-600.jpg 600w"
-              sizes="300px"
-              width="300"
-              height="450"
-              alt="Фото породи Німецька вівчарка"
-              loading="lazy">
-            <dl class="facts">
-              <dt>Тривалість життя</dt>
-              <dd><data value="13">13 років</data></dd>
-              <dt>Характер</dt>
-              <dd>Віддана, розумна, відважна</dd>
-            </dl>
-            <p class="card__text">Одна з найрозумніших і найслухняніших порід, яка ідеально підходить для служби та захисту.</p>
-            <footer class="card__footer">
-              <p class="card__weight">Середня вага: <data value="35">35 кг</data></p>
-              <p class="badge" data-size="large">Велика порода</p>
-              <p class="card__state card__state--no">Не гіпоалергенна</p>
-              <a class="card__link" href="details.html?breed=german-shepherd" aria-label="Детальніше про породу Німецька вівчарка">Детальніше</a>
-            </footer>
-          </article>
-        </li>
-        <li class="catalog__item">
-          <article class="card" data-size="medium" data-hypoallergenic="true">
-            <h3 class="card__title"><a href="details.html?breed=poodle">Пудель</a></h3>
-            <img
-              class="card__image"
-              src="images/poodle-300.jpg"
-              srcset="images/poodle-300.jpg 300w, images/poodle-600.jpg 600w"
-              sizes="300px"
-              width="300"
-              height="450"
-              alt="Фото породи Пудель"
-              loading="lazy">
-            <dl class="facts">
-              <dt>Тривалість життя</dt>
-              <dd><data value="15">15 років</data></dd>
-              <dt>Характер</dt>
-              <dd>Енергійний, надзвичайно розумний</dd>
-            </dl>
-            <p class="card__text">Високоінтелектуальна та активна порода з кучерявою шерстю, яка вирізняється гіпоалергенними властивостями.</p>
-            <footer class="card__footer">
-              <p class="card__weight">Середня вага: <data value="20">20 кг</data></p>
-              <p class="badge" data-size="medium">Середня порода</p>
-              <p class="card__state card__state--yes">Гіпоалергенна</p>
-              <a class="card__link" href="details.html?breed=poodle" aria-label="Детальніше про породу Пудель">Детальніше</a>
-            </footer>
-          </article>
-        </li>
-      </ul>
+      <p id="catalog-status" role="status"></p>
+      <dl class="stats" id="stats"></dl>
+      <ul class="catalog" id="catalog-list"></ul>
+      <noscript><p>Увімкніть JavaScript, щоб побачити каталог.</p></noscript>
     </section>
-    <section class="section" id="favorites">
+    <section class="section gallery" id="favorites">
       <h2>Мої улюблені тварини</h2>
       <figure class="media">
         <img class="media__image" src="images/favorite-dog.jpg" width="300" height="450" alt="Мій улюблений пес" loading="lazy">
@@ -257,22 +99,22 @@
         <figcaption>Мій улюблений кіт: Мейн-кун</figcaption>
       </figure>
     </section>
+    <aside class="extra">
+      <h2>Додатково</h2>
+      <h3>Цитата</h3>
+      <blockquote>
+        <p lang="en">Until one has loved an animal, a part of one's soul remains unawakened.</p>
+      </blockquote>
+      <p>Анатоль Франс</p>
+      <h3>Цікавий факт</h3>
+      <p>Собаки мають унікальний відбиток носа, який є таким же неповторним, як і відбитки пальців людини.</p>
+      <h3>Мої соцмережі</h3>
+      <ul>
+        <li><a href="https://t.me/">Telegram</a></li>
+        <li><a href="https://www.instagram.com/">Instagram</a></li>
+      </ul>
+    </aside>
   </main>
-  <aside class="extra">
-    <h2>Додатково</h2>
-    <h3>Цитата</h3>
-    <blockquote>
-      <p lang="en">Until one has loved an animal, a part of one's soul remains unawakened.</p>
-    </blockquote>
-    <p>Анатоль Франс</p>
-    <h3>Цікавий факт</h3>
-    <p>Собаки мають унікальний відбиток носа, який є таким же неповторним, як і відбитки пальців людини.</p>
-    <h3>Мої соцмережі</h3>
-    <ul>
-      <li><a href="https://t.me/">Telegram</a></li>
-      <li><a href="https://www.instagram.com/">Instagram</a></li>
-    </ul>
-  </aside>
   <footer class="site-footer" id="contacts">
     <address>Email: <a href="mailto:boberka26@gmail.com">boberka26@gmail.com</a></address>
     <p>&copy; 2026 Шевченко Олександра</p>
