@@ -7,6 +7,7 @@
   <title>Адміністрування – Каталог порід тварин</title>
   <link rel="icon" href="favicon.ico">
   <link rel="stylesheet" href="css/main.css">
+  <script type="module" src="js/admin-page.js"></script>
 </head>
 <body>
   <header class="site-header">
@@ -41,15 +42,7 @@
               <th scope="col">Дії</th>
             </tr>
           </thead>
-          <tbody>
-            <tr>
-              <th scope="row">Золотистий ретривер</th>
-              <td>Велика</td>
-              <td><data value="32">32</data></td>
-              <td>Так</td>
-              <td><a href="admin-edit.html">Редагувати: Золотистий ретривер</a></td>
-            </tr>
-          </tbody>
+          <tbody id="admin-rows"></tbody>
         </table>
       </div>
     </section>
@@ -84,6 +77,21 @@
               <p id="item-weight-hint">Від 0.5 до 150 кг, крок 0.1 (наприклад, 32.5).</p>
             </div>
             <div>
+              <label for="item-life-min">Тривалість життя, від (років)</label>
+              <input class="form__control" id="item-life-min" name="lifeMin" type="number" min="1" max="40" step="1">
+            </div>
+            <div>
+              <label for="item-life-max">Тривалість життя, до (років)</label>
+              <input class="form__control" id="item-life-max" name="lifeMax" type="number" min="1" max="40" step="1">
+            </div>
+            <div>
+              <label for="item-character">Характер (обов’язкове)</label>
+              <input class="form__control" id="item-character" name="character" type="text" required maxlength="120">
+            </div>
+            <div>
+              <label><input id="item-hypoallergenic" name="hypoallergenic" type="checkbox" value="true"> Гіпоалергенна</label>
+            </div>
+            <div>
               <label for="item-added-at">Дата додавання</label>
               <input class="form__control" id="item-added-at" name="addedAt" type="date" min="2020-01-01" max="2026-12-31">
             </div>
@@ -102,25 +110,3 @@
               <textarea class="form__control" id="item-description" name="description" rows="4" cols="40" maxlength="1000" aria-describedby="item-description-hint"></textarea>
               <p id="item-description-hint">Не більше 1000 символів.</p>
             </div>
-            <div>
-              <label>
-                <input id="item-in-stock" name="inStock" type="checkbox" value="true">
-                Є в наявності / актуально
-              </label>
-            </div>
-          </div>
-        </fieldset>
-        <div class="form__actions">
-          <button class="button button--primary" type="submit">Додати</button>
-          <button class="button button--secondary" type="reset">Очистити</button>
-        </div>
-      </form>
-    </section>
-  </main>
-  <footer class="site-footer">
-    <p><a href="admin.html" aria-current="page">Адміністрування</a></p>
-    <address>Email: <a href="mailto:boberka26@gmail.com">boberka26@gmail.com</a></address>
-    <p>&copy; 2026 Шевченко Олександра</p>
-  </footer>
-</body>
-</html>

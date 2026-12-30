@@ -1061,3 +1061,11 @@
   .fields label { display: block; }
   .table-wrap { overflow-x: auto; }
 }
+/* Дії в картках і помилки форм */
+.card__actions { display: flex; flex-wrap: wrap; gap: var(--space-s); }
+.form__error, .form .form__group p.form__error { margin: 0; color: var(--color-error); font-size: 0.875rem; }
+.form__control[aria-invalid="true"] { border-color: var(--color-error); }
+.form__summary { border: 2px solid var(--color-error); border-radius: var(--radius-s); padding: var(--space-m); }
+.rating label { display: inline-block; margin-right: var(--space-m); }
+[hidden] { display: none !important; 
+}

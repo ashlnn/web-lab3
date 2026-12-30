@@ -3,10 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Золотистий ретривер: опис породи, характеристики та порівняння показників самця й самиці.">
-  <title>Золотистий ретривер – Каталог порід тварин</title>
+  <meta name="description" content="Опис породи, характеристики та форма відгуку.">
+  <title>Порода – Каталог порід тварин</title>
   <link rel="icon" href="favicon.ico" sizes="any">
   <link rel="stylesheet" href="css/main.css">
+  <script type="module" src="js/details-page.js"></script>
+  <script type="module" src="js/feedback.js"></script>
 </head>
 <body>
   <header class="site-header">
@@ -27,95 +29,60 @@
     <nav class="breadcrumbs" aria-label="Хлібні крихти">
       <ol>
         <li><a href="index.html">Каталог</a></li>
-        <li><a href="index.html#catalog">Каталог порід</a></li>
-        <li aria-current="page">Золотистий ретривер</li>
+        <li id="details-crumb" aria-current="page">Порода</li>
       </ol>
     </nav>
-    <h1>Золотистий ретривер</h1>
-    <nav class="page-nav" aria-label="На цій сторінці">
-      <ul>
-        <li><a href="#characteristics">Характеристики</a></li>
-        <li><a href="#description">Опис</a></li>
-        <li><a href="#sex-table">Показники за статтю</a></li>
-      </ul>
-    </nav>
-    
+    <h1 id="details-title">Порода</h1>
+    <p id="details-missing" hidden></p>
+    <div id="details-content" hidden>
       <figure class="media">
-        <picture>
-          <source type="image/avif" srcset="images/golden-retriever-300.avif 300w, images/golden-retriever-600.avif 600w" sizes="300px">
-          <source type="image/webp" srcset="images/golden-retriever-300.webp 300w, images/golden-retriever-600.webp 600w" sizes="300px">
-          <img class="media__image" src="images/golden-retriever-600.jpg" srcset="images/golden-retriever-300.jpg 300w, images/golden-retriever-600.jpg 600w" sizes="300px" width="300" height="450" alt="Золотистий ретривер сидить і підіймає лапу" fetchpriority="high">
-        </picture>
-        <figcaption>Золотистий ретривер: дружелюбна й розумна порода.</figcaption>
+        <img class="media__image" src="images/placeholder.svg" width="300" height="450" alt="">
       </figure>
       <section class="section" id="characteristics">
         <h2>Характеристики</h2>
-        <dl class="facts facts--row">
-          <div class="facts__row">
-            <dt>Категорія</dt>
-            <dd class="badge" data-size="large">Велика</dd>
-          </div>
-          <div class="facts__row">
-            <dt>Середня вага</dt>
-            <dd><data value="32">32 кг</data></dd>
-          </div>
-          <div class="facts__row">
-            <dt>Тривалість життя</dt>
-            <dd><data value="12">12 років</data></dd>
-          </div>
-          <div class="facts__row">
-            <dt>Характер</dt>
-            <dd>Дружелюбний, розумний, вірний</dd>
-          </div>
-          <div class="facts__row">
-            <dt>Гіпоалергенна</dt>
-            <dd class="facts__value facts__value--no">Ні</dd>
-          </div>
-        </dl>
+        <dl class="facts facts--row"></dl>
       </section>
-    
-    <section class="section" id="description">
-      <h2>Опис</h2>
-      <p><strong>Золотистий ретривер</strong> – мисливська порода, виведена в Шотландії у XIX столітті. За класифікацією <abbr title="Міжнародна кінологічна федерація">FCI</abbr> належить до групи ретриверів.</p>
-      <p>Це <em>дуже</em> доброзичлива собака, яка легко знаходить спільну мову з дітьми та іншими тваринами. Порода добре піддається дресируванню, тому її часто обирають як собаку-помічника.</p>
-      <p><mark>Увага:</mark> порода не є гіпоалергенною, оскільки сильно линяє.</p>
-    </section>
-    <section class="section" id="sex-table">
-      <h2>Показники за статтю</h2>
-      <table class="data-table">
-        <caption>Орієнтовні показники золотистого ретривера за статтю</caption>
-        <thead>
-          <tr>
-            <th scope="col">Показник</th>
-            <th class="data-table__num" scope="col">Самець</th>
-            <th class="data-table__num" scope="col">Самиця</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <th scope="row">Середня вага</th>
-            <td class="data-table__num"><data value="34">34 кг</data></td>
-            <td class="data-table__num"><data value="29">29 кг</data></td>
-          </tr>
-          <tr>
-            <th scope="row">Висота в холці</th>
-            <td class="data-table__num"><data value="58">58 см</data></td>
-            <td class="data-table__num"><data value="54">54 см</data></td>
-          </tr>
-          <tr>
-            <th scope="row">Тривалість життя</th>
-            <td class="data-table__num"><data value="12">12 років</data></td>
-            <td class="data-table__num"><data value="12">12 років</data></td>
-          </tr>
-        </tbody>
-      </table>
-    </section>
-    <p><a href="index.html#catalog">Повернутися до каталогу порід</a></p>
-  </main>
-  <footer class="site-footer" id="contacts">
-    <address>Email: <a href="mailto:boberka26@gmail.com">boberka26@gmail.com</a></address>
-    <p>&copy; 2026 Шевченко Олександра</p>
-    <p class="u-muted">Фотографії належать їхнім правовласникам.</p>
-  </footer>
-</body>
-</html>
+      <section class="section" id="description">
+        <h2>Опис</h2>
+        <p id="details-description"></p>
+      </section>
+      <section class="section" id="indicators">
+        <h2>Показники породи</h2>
+        <table class="data-table">
+          <caption>Орієнтовні показники породи</caption>
+          <thead>
+            <tr>
+              <th scope="col">Показник</th>
+              <th class="data-table__num" scope="col">Значення</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </section>
+      <section class="section" id="feedback">
+        <h2>Відгук та запит на консультацію</h2>
+        <form class="form" id="feedback-form" action="details.html" method="get">
+          <input type="hidden" id="feedback-breed-id" name="breedId">
+          <fieldset class="form__group">
+            <legend class="form__legend">Контакти</legend>
+            <div class="fields">
+              <div>
+                <label for="visitor-name">Ім’я</label>
+                <input class="form__control" id="visitor-name" name="visitorName" type="text" maxlength="80" autocomplete="name">
+              </div>
+              <div>
+                <label for="email">Електронна пошта (обов’язкове)</label>
+                <input class="form__control" id="email" name="email" type="email" required autocomplete="email">
+              </div>
+              <div>
+                <label for="phone">Телефон (+380XXXXXXXXX)</label>
+                <input class="form__control" id="phone" name="phone" type="tel" autocomplete="tel" pattern="\+380[0-9]{9}">
+              </div>
+              <div>
+                <label for="consultation-date">Бажана дата зв’язку</label>
+                <input class="form__control" id="consultation-date" name="consultationDate" type="date" min="2026-12-22" max="2027-12-31">
+              </div>
+            </div>
+          </fieldset>
+          <fieldset class="form__group rating">
+            <legend class="form__legend">Оцінка (обов’язкове)</legend>

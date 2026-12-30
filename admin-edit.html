@@ -3,10 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Редагування картки породи Золотистий ретривер.">
-  <title>Редагування: Золотистий ретривер – Каталог порід тварин</title>
+  <meta name="description" content="Редагування картки породи.">
+  <title>Редагування породи – Каталог порід тварин</title>
   <link rel="icon" href="favicon.ico">
   <link rel="stylesheet" href="css/main.css">
+  <script type="module" src="js/admin-edit-page.js"></script>
 </head>
 <body>
   <header class="site-header">
@@ -22,23 +23,23 @@
     <nav class="breadcrumbs" aria-label="Хлібні крихти">
       <ol>
         <li><a href="admin.html">Адміністрування</a></li>
-        <li aria-current="page">Редагування: Золотистий ретривер</li>
+        <li aria-current="page">Редагування породи</li>
       </ol>
     </nav>
-    <h1>Редагування: Золотистий ретривер</h1>
+    <h1>Редагування породи</h1>
     <p>Ця сторінка є навчальною імітацією адміністративного інтерфейсу. Поля заповнено наявними значеннями елемента.</p>
     <form class="form" id="edit-item-form" action="admin-edit.html" method="get">
-      <input type="hidden" name="id" value="golden-retriever">
+      <input type="hidden" name="id" value="">
       <fieldset class="form__group">
         <legend class="form__legend">Основні дані</legend>
         <div class="fields">
           <div>
             <label for="edit-title">Назва породи (обов'язкове)</label>
-            <input class="form__control" id="edit-title" name="title" type="text" required minlength="2" maxlength="80" value="Золотистий ретривер">
+            <input class="form__control" id="edit-title" name="title" type="text" required minlength="2" maxlength="80">
           </div>
           <div>
             <label for="edit-code">Код породи (обов'язкове)</label>
-            <input class="form__control" id="edit-code" name="code" type="text" required pattern="[A-Z]{2,4}-[0-9]{3}" value="DOG-001" aria-describedby="edit-code-hint">
+            <input class="form__control" id="edit-code" name="code" type="text" required pattern="[A-Z]{2,4}-[0-9]{3}" aria-describedby="edit-code-hint">
             <p id="edit-code-hint">Формат: від 2 до 4 великих латинських літер, дефіс і 3 цифри (наприклад, DOG-001).</p>
           </div>
           <div>
@@ -47,22 +48,37 @@
               <option value="">Оберіть розмірну групу</option>
               <option value="small">Маленька</option>
               <option value="medium">Середня</option>
-              <option value="large" selected>Велика</option>
+              <option value="large">Велика</option>
             </select>
           </div>
           <div>
             <label for="edit-weight">Середня вага, кг (обов'язкове)</label>
-            <input class="form__control" id="edit-weight" name="weight" type="number" required min="0.5" max="150" step="0.1" value="32" aria-describedby="edit-weight-hint">
+            <input class="form__control" id="edit-weight" name="weight" type="number" required min="0.5" max="150" step="0.1" aria-describedby="edit-weight-hint">
             <p id="edit-weight-hint">Від 0.5 до 150 кг, крок 0.1.</p>
           </div>
           <div>
+            <label for="edit-life-min">Тривалість життя, від (років)</label>
+            <input class="form__control" id="edit-life-min" name="lifeMin" type="number" min="1" max="40" step="1">
+          </div>
+          <div>
+            <label for="edit-life-max">Тривалість життя, до (років)</label>
+            <input class="form__control" id="edit-life-max" name="lifeMax" type="number" min="1" max="40" step="1">
+          </div>
+          <div>
+            <label for="edit-character">Характер (обов’язкове)</label>
+            <input class="form__control" id="edit-character" name="character" type="text" required maxlength="120">
+          </div>
+          <div>
+            <label><input id="edit-hypoallergenic" name="hypoallergenic" type="checkbox" value="true"> Гіпоалергенна</label>
+          </div>
+          <div>
             <label for="edit-added-at">Дата додавання</label>
-            <input class="form__control" id="edit-added-at" name="addedAt" type="date" min="2020-01-01" max="2026-12-31" value="2026-12-11">
+            <input class="form__control" id="edit-added-at" name="addedAt" type="date" min="2020-01-01" max="2026-12-31">
           </div>
           <div>
             <label for="edit-image">Зображення породи</label>
             <input class="form__control" id="edit-image" name="image" type="file" accept="image/jpeg,image/png,image/webp,image/avif" aria-describedby="edit-image-hint">
-            <p id="edit-image-hint">Поточний файл: images/golden-retriever-600.jpg. Якщо новий файл не обрано, зображення залишиться без змін.</p>
+            <p id="edit-image-hint">Якщо новий файл не обрано, зображення залишиться без змін.</p>
           </div>
         </div>
       </fieldset>
@@ -71,12 +87,12 @@
         <div class="fields">
           <div>
             <label for="edit-description">Опис породи</label>
-            <textarea class="form__control" id="edit-description" name="description" rows="4" cols="40" maxlength="1000" aria-describedby="edit-description-hint">Доброзичлива та енергійна собака, яка чудово підходить для родини та легко знаходить спільну мову з дітьми.</textarea>
+            <textarea class="form__control" id="edit-description" name="description" rows="4" cols="40" maxlength="1000" aria-describedby="edit-description-hint"></textarea>
             <p id="edit-description-hint">Не більше 1000 символів.</p>
           </div>
           <div>
             <label>
-              <input id="edit-in-stock" name="inStock" type="checkbox" value="true" checked>
+              <input id="edit-in-stock" name="inStock" type="checkbox" value="true">
               Є в наявності / актуально
             </label>
           </div>
@@ -84,15 +100,3 @@
       </fieldset>
       <div class="form__actions">
         <button class="button button--primary" type="submit">Зберегти зміни</button>
-        <button class="button button--secondary" type="reset">Скасувати зміни</button>
-      </div>
-      <p><a href="admin.html">Повернутися до адміністрування</a></p>
-    </form>
-  </main>
-  <footer class="site-footer">
-    <p><a href="admin.html">Адміністрування</a></p>
-    <address>Email: <a href="mailto:boberka26@gmail.com">boberka26@gmail.com</a></address>
-    <p>&copy; 2026 Шевченко Олександра</p>
-  </footer>
-</body>
-</html>
