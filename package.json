@@ -1,0 +1,13 @@
+{
+  "name": "web-lab3",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node -e \"require('node:fs').rmSync('js',{recursive:true,force:true})\" && tsc",
+    "typecheck": "tsc --noEmit",
+    "checks": "npm run build && node js/checks.js"
+  },
+  "devDependencies": {
+    "typescript": "~5.9.3"
+  }
+}
